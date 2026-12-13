@@ -1,0 +1,7 @@
+uplink: wifi
+mdns:
+mqtt:
+http:
+sntp:
+ota:
+monitor:

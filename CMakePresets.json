@@ -236,6 +236,39 @@
           ]
         }
       }
+    },
+    {
+      "name": "s31dev",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s31"
+      },
+      "environment": {
+        "DEVICE_PROFILE": "s31dev"
+      },
+      "vendor": {
+        "espressif/vscode-esp-idf": {
+          "schemaVersion": 1,
+          "settings": [
+            {
+              "type": "compileArgs",
+              "value": [
+                "-DDEVICE_PROFILE=s31dev",
+                "-G Ninja"
+              ]
+            },
+            {
+              "type": "openOCD",
+              "value": {
+                "debugLevel": 2,
+                "configs": [
+                  "board/esp32s31-builtin.cfg"
+                ],
+                "args": []
+              }
+            }
+          ]
+        }
+      }
     }
   ]
 }

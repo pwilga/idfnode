@@ -1,0 +1,3 @@
+- type: pwm
+  name: LCD Backlight
+  cold_white: 52

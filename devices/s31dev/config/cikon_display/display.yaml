@@ -1,0 +1,23 @@
+# Guition JC1060F570C, 7" 1024x600. Timings and pins as in the vendor's demo.
+type: rgb
+width: 1024
+height: 600
+backlight: lcd_backlight
+
+frame_buffers: 3
+pclk_hz: 34000000
+pclk_active_neg: true
+pclk_gpio: 40
+de_gpio: 43
+
+hsync_gpio: 44
+hsync_pulse_width: 24
+hsync_back_porch: 160
+hsync_front_porch: 136
+
+vsync_gpio: 45
+vsync_pulse_width: 1
+vsync_back_porch: 23
+vsync_front_porch: 11
+
+data_gpios: [36, 37, 38, 39, 46, 7, 35, 48, 49, 50, 51, 4, 5, 0, 1, 6]

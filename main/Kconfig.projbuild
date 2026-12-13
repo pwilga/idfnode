@@ -27,6 +27,12 @@ menu "Cikon App Configuration"
             HSV/CCT color light adapter for analog LED strips (1-5 PWM channels
             per light: R/G/B/Cold-white/Warm-white).
 
+    config ENABLE_SUPERVISOR_LVGL
+        bool "Enable LVGL adapter"
+        default n
+        help
+            The screen from the profile's display.yaml with LVGL on it.
+
     config ENABLE_SUPERVISOR_SWITCH
         bool "Enable switch adapter"
         default n
