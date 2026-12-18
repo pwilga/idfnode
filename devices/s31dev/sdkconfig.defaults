@@ -15,12 +15,27 @@ CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 CONFIG_ENABLE_SUPERVISOR_NETWORK=y
 CONFIG_ENABLE_SUPERVISOR_LIGHT=y
 CONFIG_ENABLE_SUPERVISOR_LVGL=y
+CONFIG_ENABLE_SUPERVISOR_WEATHER=y
+
+# OpenWeatherMap sends TLS records of up to 16 KB, the 2 KB of the common defaults breaks the
+# connection. All of mbedTLS then allocates from PSRAM.
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=16384
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+
+# The I2C bus with the touch controller on it
+CONFIG_I2C0_SDA_GPIO=2
+CONFIG_I2C0_SCL_GPIO=3
+CONFIG_TOUCH_GT911=y
 
 # The screen is refreshed from PSRAM all the time. With code in PSRAM too, flash writes (OTA,
 # NVS) do not stall it.
 CONFIG_SPIRAM_XIP_FROM_PSRAM=y
 
-# LVGL's own default is a fixed 64 KB pool in internal RAM, with this it takes memory from the heap
-CONFIG_LV_USE_CLIB_MALLOC=y
-# LVGL's widgets demo, shown until the board has a view of its own
-CONFIG_LV_USE_DEMO_WIDGETS=y
+# LVGL's own default is a fixed 64 KB pool in internal RAM. With this the lvgl adapter gives it
+# memory, from PSRAM first
+CONFIG_LV_USE_CUSTOM_MALLOC=y
+# The symbols cikon_ui's own fonts fall back to
+CONFIG_LV_FONT_MONTSERRAT_24=y
+# The animated weather icon of cikon_ui. Lottie selects vector graphics, matrix and float itself
+CONFIG_LV_USE_THORVG=y
+CONFIG_LV_USE_LOTTIE=y

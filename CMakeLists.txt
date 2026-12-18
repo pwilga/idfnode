@@ -21,7 +21,8 @@ endif()
 
 if(NOT DEFINED DEVICE_PROFILE)
     if(DEFINED ENV{DEVICE_PROFILE})
-        set(DEVICE_PROFILE "$ENV{DEVICE_PROFILE}")
+        # Cached: when ninja reruns cmake by itself, the preset's environment is gone
+        set(DEVICE_PROFILE "$ENV{DEVICE_PROFILE}" CACHE STRING "Device profile")
         message(STATUS "DEVICE_PROFILE from environment: ${DEVICE_PROFILE}")
     else()
         set(DEVICE_PROFILE "cikonesp")

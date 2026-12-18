@@ -35,6 +35,10 @@ extern void device_handlers_init(void);
 #include "lvgl_adapter.h"
 #endif
 
+#if CONFIG_ENABLE_SUPERVISOR_WEATHER
+#include "weather_adapter.h"
+#endif
+
 #if CONFIG_ENABLE_SUPERVISOR_SWITCH
 #include "switch_adapter.h"
 #endif
@@ -84,6 +88,10 @@ void app_main(void) {
 // After the light adapter: the screen's backlight is one of its lights
 #if CONFIG_ENABLE_SUPERVISOR_LVGL
     supervisor_register_adapter(&lvgl_adapter);
+#endif
+
+#if CONFIG_ENABLE_SUPERVISOR_WEATHER
+    supervisor_register_adapter(&weather_adapter);
 #endif
 
 #if CONFIG_ENABLE_SUPERVISOR_LED_INDICATOR

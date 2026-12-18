@@ -33,6 +33,14 @@ menu "Cikon App Configuration"
         help
             The screen from the profile's display.yaml with LVGL on it.
 
+    config ENABLE_SUPERVISOR_WEATHER
+        bool "Enable weather adapter"
+        default n
+        help
+            Current weather, forecast and air quality from OpenWeatherMap. The key, lat and lon
+            are set with the weather command. Meant for chips with PSRAM: every fetch takes about
+            120 KB for a few seconds, without PSRAM all of it comes out of internal RAM.
+
     config ENABLE_SUPERVISOR_SWITCH
         bool "Enable switch adapter"
         default n

@@ -44,6 +44,12 @@ dependencies:
     matches:
       - if: "$CONFIG{ENABLE_SUPERVISOR_LVGL} == True"
 
+  cikon_supervisor_adapters_weather:
+    git: "https://github.com/pwilga/cikon-iot-solution.git"
+    path: components/cikon_supervisor_adapters/cikon_supervisor_adapters_weather
+    matches:
+      - if: "$CONFIG{ENABLE_SUPERVISOR_WEATHER} == True"
+
   cikon_supervisor_adapters_switch:
     git: "https://github.com/pwilga/cikon-iot-solution.git"
     path: components/cikon_supervisor_adapters/cikon_supervisor_adapters_switch

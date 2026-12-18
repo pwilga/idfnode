@@ -13,7 +13,17 @@
 			"presentation": {
 				"reveal": "always",
 				"panel": "new",
-				"close": true
+				"close": false
+			}
+		},
+		{
+			"label": "Simulator",
+			"type": "shell",
+			"command": "${workspaceFolder}/../cikon-iot-solution/tools/simulator/run.sh",
+			"problemMatcher": "$espIdf",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared"
 			}
 		},
 		{
