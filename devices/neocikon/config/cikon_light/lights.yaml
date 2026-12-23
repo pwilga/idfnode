@@ -1,11 +1,11 @@
+# Configuration for Dig-Quad on LED4
 - type: addressable
   name: Tree
-  gpio: 16
-  leds: 30
-  # model: WS2812
-  # format: GRB
-  model: SK6812
-  format: GRBW
+  gpio: 5
+  leds: 300
+  model: WS2812
+  format: RGB
+  relay: 35
 
 - type: switch
   name: Board Led
