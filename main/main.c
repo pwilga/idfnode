@@ -53,8 +53,6 @@ extern void device_handlers_init(void);
 
 void app_main(void) {
 
-    supervisor_init();
-
 // Registered first so relay/GPIO state is restored and driven as early as possible in boot,
 // minimizing the window where a switch sits in the wrong state while the rest of init runs.
 #if CONFIG_ENABLE_SUPERVISOR_SWITCH
@@ -106,7 +104,7 @@ void app_main(void) {
     supervisor_register_adapter(&esp_now_rx_adapter);
 #endif
 
-    supervisor_platform_init();
+    supervisor_init();
 
 #ifdef HAS_DEVICE_HANDLERS
     // Call device-specific initialization
