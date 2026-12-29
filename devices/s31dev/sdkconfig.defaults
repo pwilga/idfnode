@@ -27,6 +27,10 @@ CONFIG_ETHERNET_RMII_CRS_DV_GPIO=15
 CONFIG_ETHERNET_RMII_RXD0_GPIO=19
 CONFIG_ETHERNET_RMII_RXD1_GPIO=18
 
+# The native 802.15.4 radio, Ethernet as the backbone. The rest of the border router's IDF
+# options: its Kconfig.projbuild
+# CONFIG_ENABLE_SUPERVISOR_THREAD_BORDER_ROUTER=y
+
 CONFIG_ENABLE_SUPERVISOR_LIGHT=y
 CONFIG_ENABLE_SUPERVISOR_LVGL=y
 CONFIG_ENABLE_SUPERVISOR_WEATHER=y
@@ -50,6 +54,8 @@ CONFIG_SPIRAM_XIP_FROM_PSRAM=y
 CONFIG_LV_USE_CUSTOM_MALLOC=y
 # The symbols cikon_ui's own fonts fall back to
 CONFIG_LV_FONT_MONTSERRAT_24=y
+# The digits of the screen saver are taller than 255 px, the largest glyph of the default format
+CONFIG_LV_FONT_FMT_TXT_LARGE=y
 # The animated weather icon of cikon_ui. Lottie selects vector graphics, matrix and float itself
 CONFIG_LV_USE_THORVG=y
 CONFIG_LV_USE_LOTTIE=y
